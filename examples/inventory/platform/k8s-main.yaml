@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: cluster
+name: k8s-main
+system: platform
+description: The shared EKS cluster. Staging and production run in separate namespaces.
+owner: team-platform
+tier: 1
+data_classification: restricted
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.platform.aws_eks_cluster.main
+    attributes:
+      version: "1.30"
+links:
+  runbook: https://runbooks.acme-shop.example/platform/k8s-main
+  dashboard: https://grafana.acme-shop.example/d/k8s-main
+tags: [kubernetes, shared]

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: cart-api
+system: storefront
+description: Shopping carts. Carts live in the session cache and expire after 30 days.
+owner: team-storefront
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+depends_on:
+  - target: session-cache
+    type: reads
+  - target: session-cache
+    type: writes
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: storefront
+    kind: Deployment
+    replicas: 3
+    image: registry.acme-shop.example/storefront/cart-api
+links:
+  runbook: https://runbooks.acme-shop.example/storefront/cart-api
+  repo: https://git.acme-shop.example/storefront/cart-api

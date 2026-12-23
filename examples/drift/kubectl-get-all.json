@@ -1,0 +1,549 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  },
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "web-frontend",
+        "namespace": "storefront",
+        "uid": "uid-storefront-web-frontend",
+        "labels": {
+          "app.kubernetes.io/name": "web-frontend"
+        }
+      },
+      "spec": {
+        "replicas": 5,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "web-frontend"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "web-frontend"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "web-frontend",
+                "image": "registry.acme-shop.example/storefront/web-frontend:4.2.0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "catalog-api",
+        "namespace": "storefront",
+        "uid": "uid-storefront-catalog-api",
+        "labels": {
+          "app.kubernetes.io/name": "catalog-api"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "catalog-api"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "catalog-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "catalog-api",
+                "image": "registry.acme-shop.example/storefront/catalog-api:1.19.3"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "cart-api",
+        "namespace": "storefront",
+        "uid": "uid-storefront-cart-api",
+        "labels": {
+          "app.kubernetes.io/name": "cart-api"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "cart-api"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "cart-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "cart-api",
+                "image": "registry.acme-shop.example/storefront/cart-api@sha256:abababababababababababababababababababababababababababababababab"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "checkout-api",
+        "namespace": "storefront",
+        "uid": "uid-storefront-checkout-api",
+        "labels": {
+          "app.kubernetes.io/name": "checkout-api"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "checkout-api"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "checkout-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "checkout-api",
+                "image": "docker.io/acmeshop/checkout-api:2.14.0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "metadata": {
+        "name": "catalog-importer",
+        "namespace": "storefront",
+        "uid": "uid-storefront-catalog-importer",
+        "labels": {
+          "app.kubernetes.io/name": "catalog-importer"
+        }
+      },
+      "spec": {
+        "schedule": "0 2 * * *",
+        "jobTemplate": {
+          "spec": {
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app.kubernetes.io/name": "catalog-importer"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "name": "catalog-importer",
+                    "image": "registry.acme-shop.example/storefront/catalog-importer:0.9.1"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "promo-banner-experiment",
+        "namespace": "storefront",
+        "uid": "uid-storefront-promo-banner-experiment",
+        "labels": {
+          "app.kubernetes.io/name": "promo-banner-experiment"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "promo-banner-experiment"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "promo-banner-experiment"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "promo-banner-experiment",
+                "image": "registry.acme-shop.example/storefront/promo-banner:dev"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "uid": "uid-payments-payments-api",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "payments-api"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "payments-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "payments-api",
+                "image": "registry.acme-shop.example/payments/payments-api:7.0.1"
+              },
+              {
+                "name": "envoy",
+                "image": "docker.io/envoyproxy/envoy:v1.31.0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "fraud-scorer",
+        "namespace": "default",
+        "uid": "uid-default-fraud-scorer",
+        "labels": {
+          "app.kubernetes.io/name": "fraud-scorer"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "fraud-scorer"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "fraud-scorer"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "fraud-scorer",
+                "image": "registry.acme-shop.example/payments/fraud-scorer:3.3.0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "order-service",
+        "namespace": "fulfillment",
+        "uid": "uid-fulfillment-order-service",
+        "labels": {
+          "app.kubernetes.io/name": "order-service"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "order-service"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "order-service"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "order-service",
+                "image": "registry.acme-shop.example/fulfillment/order-service:5.8.2"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "notification-service",
+        "namespace": "fulfillment",
+        "uid": "uid-fulfillment-notification-service",
+        "labels": {
+          "app.kubernetes.io/name": "notification-service"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "notification-service"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "notification-service"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "notification-service",
+                "image": "registry.acme-shop.example/fulfillment/notification-service:1.4.0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "legacy-label-printer",
+        "namespace": "fulfillment",
+        "uid": "uid-fulfillment-legacy-label-printer",
+        "labels": {
+          "app.kubernetes.io/name": "legacy-label-printer"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "legacy-label-printer"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "legacy-label-printer"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "legacy-label-printer",
+                "image": "registry.acme-shop.example/fulfillment/label-printer:0.3.0"
+              }
+            ]
+          }
+        },
+        "serviceName": "legacy-label-printer"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "coredns",
+        "namespace": "kube-system",
+        "uid": "uid-kube-system-coredns",
+        "labels": {
+          "app.kubernetes.io/name": "coredns"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "coredns"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "coredns"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "coredns",
+                "image": "registry.k8s.io/coredns/coredns:v1.11.1"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "prometheus-agent",
+        "namespace": "monitoring",
+        "uid": "uid-monitoring-prometheus-agent",
+        "labels": {
+          "app.kubernetes.io/name": "prometheus-agent"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "prometheus-agent"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "prometheus-agent"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "prometheus-agent",
+                "image": "quay.io/prometheus/prometheus:v2.53.0"
+              }
+            ]
+          }
+        },
+        "serviceName": "prometheus-agent"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "web-frontend-7d9c8b6f5",
+        "namespace": "storefront",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "web-frontend",
+            "uid": "uid-storefront-web-frontend",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 5
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "web-frontend-7d9c8b6f5-x2k4p",
+        "namespace": "storefront",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "web-frontend-7d9c8b6f5",
+            "uid": "uid-rs",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "web-frontend",
+            "image": "registry.acme-shop.example/storefront/web-frontend:4.2.0"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "web-frontend",
+        "namespace": "storefront"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "ports": [
+          {
+            "port": 80,
+            "targetPort": 8080
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "catalog-importer-29001234",
+        "namespace": "storefront",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "kind": "CronJob",
+            "name": "catalog-importer",
+            "uid": "uid-storefront-catalog-importer",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {}
+    }
+  ]
+}

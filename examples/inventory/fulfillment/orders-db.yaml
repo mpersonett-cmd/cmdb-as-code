@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: database
+name: orders-db
+system: fulfillment
+description: PostgreSQL. Orders, order lines and shipment status.
+owner: team-fulfillment
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.fulfillment.aws_db_instance.orders
+    attributes:
+      engine: postgres
+      engine_version: "16.3"
+      instance_class: db.r6g.xlarge
+      multi_az: true
+links:
+  runbook: https://runbooks.acme-shop.example/fulfillment/orders-db
+tags: [postgres]

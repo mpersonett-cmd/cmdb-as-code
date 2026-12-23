@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: web-frontend
+system: storefront
+description: Server-rendered shop front. Every customer request starts here.
+owner: team-storefront
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+depends_on:
+  - target: catalog-api
+    type: calls
+    description: Product listings and product pages.
+  - target: cart-api
+    type: calls
+  - target: checkout-api
+    type: calls
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: storefront
+    kind: Deployment
+    replicas: 3
+    image: registry.acme-shop.example/storefront/web-frontend
+links:
+  runbook: https://runbooks.acme-shop.example/storefront/web-frontend
+  dashboard: https://grafana.acme-shop.example/d/web-frontend
+  repo: https://git.acme-shop.example/storefront/web-frontend
+tags: [customer-facing]

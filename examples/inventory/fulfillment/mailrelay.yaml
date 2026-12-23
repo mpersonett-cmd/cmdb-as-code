@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: external
+name: mailrelay
+system: fulfillment
+description: Transactional email provider (fictional).
+vendor: MailRelay
+owner: team-fulfillment
+tier: 3
+links:
+  status: https://status.mailrelay.example
+tags: [vendor]

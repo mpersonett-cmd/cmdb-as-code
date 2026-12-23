@@ -1,0 +1,6 @@
+kind: service
+name: elsewhere
+system: shop
+owner: team-x
+tier: 3
+data_classification: public

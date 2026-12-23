@@ -1,0 +1,9 @@
+kind: service
+name: worker
+system: data
+owner: team-b
+tier: 3
+data_classification: internal
+depends_on:
+  - { target: web/queue, type: consumes }
+  - { target: db, type: writes }

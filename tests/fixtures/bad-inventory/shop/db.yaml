@@ -1,0 +1,5 @@
+kind: database
+name: db
+system: shop
+owner: team-x
+tier: 1

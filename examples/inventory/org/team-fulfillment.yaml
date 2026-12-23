@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: team
+name: team-fulfillment
+system: org
+description: Owns orders after payment, warehouse picking, shipping and customer notifications.
+contacts:
+  chat: "#team-fulfillment"
+  email: fulfillment@acme-shop.example
+  oncall: fulfillment-primary

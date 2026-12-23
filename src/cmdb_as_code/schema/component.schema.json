@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cmdb-as-code/cmdb-as-code/schema/component.schema.json",
+  "title": "cmdb-as-code component record",
+  "description": "One record per file at inventory/<system>/<name>.yaml.",
+  "type": "object",
+  "required": ["kind", "name", "system"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "description": "What sort of thing this record describes.",
+      "enum": [
+        "service",
+        "database",
+        "queue",
+        "bucket",
+        "cache",
+        "external",
+        "team",
+        "cluster",
+        "pipeline"
+      ]
+    },
+    "name": {
+      "description": "Unique within the system. Must match the file name.",
+      "$ref": "#/$defs/slug"
+    },
+    "system": {
+      "description": "The system (bounded context) this component belongs to. Must match the directory name.",
+      "$ref": "#/$defs/slug"
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "owner": {
+      "description": "A team record, as 'team-name' or 'system/team-name'.",
+      "$ref": "#/$defs/reference"
+    },
+    "tier": {
+      "description": "Criticality: 1 is customer-facing and revenue-critical, 4 is best effort.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "data_classification": {
+      "enum": ["public", "internal", "confidential", "restricted"]
+    },
+    "environments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/slug" },
+      "uniqueItems": true
+    },
+    "depends_on": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "runtime": { "$ref": "#/$defs/runtime" },
+    "links": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/slug" },
+      "additionalProperties": { "type": "string", "pattern": "^(https?://|mailto:)" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/slug" },
+      "uniqueItems": true
+    },
+    "contacts": {
+      "description": "Team records only: how to reach the team.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chat": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "format": "email" },
+        "oncall": {
+          "description": "Paging target (schedule or escalation policy name).",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "vendor": {
+      "description": "External records only: the company that provides it.",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "team" } } },
+      "then": {
+        "not": {
+          "anyOf": [
+            { "required": ["depends_on"] },
+            { "required": ["runtime"] },
+            { "required": ["owner"] }
+          ]
+        }
+      },
+      "else": { "not": { "required": ["contacts"] } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "external" } } },
+      "then": { "not": { "required": ["runtime"] } },
+      "else": { "not": { "required": ["vendor"] } }
+    }
+  ],
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$|^[a-z0-9]$",
+      "maxLength": 63
+    },
+    "reference": {
+      "description": "'name' (same system first, then unique across the inventory) or 'system/name'.",
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9-]*/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "edge": {
+      "type": "object",
+      "required": ["target", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "target": { "$ref": "#/$defs/reference" },
+        "type": {
+          "enum": ["calls", "reads", "writes", "publishes", "consumes", "deploys", "runs_on"]
+        },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "kubernetes": {
+          "type": "object",
+          "required": ["namespace", "kind"],
+          "additionalProperties": false,
+          "properties": {
+            "cluster": {
+              "description": "Matches the --cluster flag of 'cmdb drift'.",
+              "type": "string",
+              "minLength": 1
+            },
+            "namespace": { "type": "string", "minLength": 1 },
+            "kind": { "enum": ["Deployment", "StatefulSet", "DaemonSet", "CronJob"] },
+            "name": {
+              "description": "Object name. Defaults to the component name.",
+              "type": "string",
+              "minLength": 1
+            },
+            "container": {
+              "description": "Container to compare the image of. Defaults to the first container.",
+              "type": "string",
+              "minLength": 1
+            },
+            "replicas": { "type": "integer", "minimum": 0 },
+            "image": {
+              "description": "Image repository without tag or digest, e.g. registry.example.com/team/app.",
+              "type": "string",
+              "pattern": "^[^:@\\s]+(:[0-9]+)?(/[^:@\\s]+)*$"
+            }
+          }
+        },
+        "terraform": {
+          "type": "object",
+          "required": ["address"],
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "description": "Resource address, e.g. module.data.aws_db_instance.orders.",
+              "type": "string",
+              "pattern": "^(module\\.[A-Za-z0-9_-]+(\\[[^\\]]+\\])?\\.)*[A-Za-z0-9_]+\\.[A-Za-z0-9_-]+(\\[[^\\]]+\\])?$"
+            },
+            "attributes": {
+              "description": "Attributes to compare against state. Values are compared as strings.",
+              "type": "object",
+              "additionalProperties": { "type": ["string", "number", "boolean"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

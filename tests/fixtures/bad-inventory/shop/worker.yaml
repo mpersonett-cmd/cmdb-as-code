@@ -1,0 +1,9 @@
+kind: service
+name: worker
+system: shop
+owner: team-nobody
+tier: 2
+data_classification: internal
+depends_on:
+  - target: api
+    type: calls

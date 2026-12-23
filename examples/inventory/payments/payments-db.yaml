@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: database
+name: payments-db
+system: payments
+description: Aurora PostgreSQL. Payment attempts and tokenised card references (no card numbers).
+owner: team-payments
+tier: 1
+data_classification: restricted
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.payments.aws_rds_cluster.payments
+    attributes:
+      engine: aurora-postgresql
+      engine_version: "16.2"
+      storage_encrypted: true
+links:
+  runbook: https://runbooks.acme-shop.example/payments/payments-db
+tags: [pci, postgres]

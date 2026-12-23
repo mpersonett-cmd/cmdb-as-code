@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: notification-service
+system: fulfillment
+description: Sends order confirmation and shipping emails.
+owner: team-fulfillment
+tier: 3
+data_classification: confidential
+environments: [staging, production]
+depends_on:
+  - target: order-events
+    type: consumes
+  - target: mailrelay
+    type: calls
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: fulfillment
+    kind: Deployment
+    replicas: 2
+    image: registry.acme-shop.example/fulfillment/notification-service
+links:
+  repo: https://git.acme-shop.example/fulfillment/notification-service

@@ -1,0 +1,128 @@
+# Example: nightly drift detection for an inventory repository.
+#
+# This file is documentation, not an active workflow in this repository. To use it, copy it
+# to .github/workflows/drift-check.yml in the repository that holds your inventory and
+# cmdb.config.yaml, then fill in the parts marked CHANGE ME.
+#
+# What it does, every night and on demand:
+#   1. Exports live state: Kubernetes workloads (kubectl) and Terraform state.
+#   2. Runs `cmdb drift` against the inventory.
+#   3. If anything drifted, opens an issue labelled `drift`, or updates the open one, so
+#      there is one place to track it. When drift is gone, the issue is closed.
+#
+# Credentials: the job uses GitHub OIDC to assume a read-only cloud role. It needs no
+# long-lived secrets. The role only needs to describe the cluster, read workloads
+# (a read-only ClusterRole is enough) and read the Terraform state bucket.
+
+name: Drift check
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 05:17 UTC daily; off the hour to avoid the scheduler rush
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC to the cloud provider
+  issues: write # open and update the drift issue
+
+concurrency:
+  group: drift-check
+  cancel-in-progress: false
+
+env:
+  CLUSTER_NAME: k8s-main # CHANGE ME: matches runtime.kubernetes.cluster in your records
+  AWS_REGION: us-east-1 # CHANGE ME
+  ISSUE_LABEL: drift
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install cmdb-as-code
+        # CHANGE ME: pin to a release tag of your fork or a published version.
+        run: pip install "cmdb-as-code @ git+https://github.com/mpersonett-cmd/cmdb-as-code@v0.1.0"
+
+      - name: Cloud credentials (read-only)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/cmdb-drift-readonly # CHANGE ME
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Export Kubernetes workloads
+        run: |
+          aws eks update-kubeconfig --name "$CLUSTER_NAME" --region "$AWS_REGION"
+          kubectl get deploy,statefulset,daemonset,cronjob --all-namespaces -o json > live-k8s.json
+
+      - name: Export Terraform state
+        # CHANGE ME: point at the root module whose state you want to compare.
+        # `terraform state pull` needs `terraform init` with backend access; reading the state
+        # object straight from the bucket (as here) needs only read access to it.
+        run: aws s3 cp s3://acme-terraform-state/prod/terraform.tfstate live-tf.json
+
+      - name: Run cmdb drift
+        id: drift
+        run: |
+          set +e
+          cmdb drift --kubernetes live-k8s.json --terraform live-tf.json \
+                     --cluster "$CLUSTER_NAME" > drift.txt
+          code=$?
+          cmdb drift --kubernetes live-k8s.json --terraform live-tf.json \
+                     --cluster "$CLUSTER_NAME" --format json > drift.json
+          set -e
+          cat drift.txt
+          # 0 = clean, 1 = drift, anything else = the check itself failed.
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          echo "drifted=$([ "$code" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          {
+            echo '### Drift report'
+            echo '```text'
+            cat drift.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the drift issue up to date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRIFTED: ${{ steps.drift.outputs.drifted }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create "$ISSUE_LABEL" --color D93F0B \
+            --description "Inventory differs from live state" 2>/dev/null || true
+          existing=$(gh issue list --label "$ISSUE_LABEL" --state open --limit 1 \
+            --json number --jq '.[0].number // empty')
+
+          if [ "$DRIFTED" != "true" ]; then
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --comment "No drift in the latest run: $RUN_URL"
+            fi
+            exit 0
+          fi
+
+          summary=$(jq -r '.summary | "\(.missing) missing, \(.mismatch) mismatched, \(.unmanaged) unmanaged"' drift.json)
+          {
+            echo "The nightly drift check found differences between the inventory and live state."
+            echo
+            echo "**$summary** ([run]($RUN_URL))"
+            echo
+            echo '```text'
+            cat drift.txt
+            echo '```'
+            echo
+            echo "Fix each finding by updating the record (if live is right) or the deployment"
+            echo "(if the record is right). Unmanaged objects need a record or a clean-up."
+          } > body.md
+
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file body.md
+            gh issue comment "$existing" --body "Still drifting: $summary ($RUN_URL)"
+          else
+            gh issue create --title "Inventory drift: $summary" \
+              --label "$ISSUE_LABEL" --body-file body.md
+          fi

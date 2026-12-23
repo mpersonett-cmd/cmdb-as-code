@@ -1,0 +1,5 @@
+kind: service
+name: typo
+system: shop
+ownr: team-x
+tier: 7

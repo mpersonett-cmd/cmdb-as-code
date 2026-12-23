@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: team
+name: team-storefront
+system: org
+description: Owns the customer-facing shop, from product pages to the checkout button.
+contacts:
+  chat: "#team-storefront"
+  email: storefront@acme-shop.example
+  oncall: storefront-primary
+links:
+  handbook: https://wiki.acme-shop.example/teams/storefront

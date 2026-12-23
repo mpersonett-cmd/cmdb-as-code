@@ -1,0 +1,6 @@
+kind: external
+name: vendor
+system: web
+vendor: "Vendor & Sons #1"
+owner: team-a
+tier: 1

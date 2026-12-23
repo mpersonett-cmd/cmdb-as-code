@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: queue
+name: payment-events
+system: payments
+description: SQS. One message per authorised, captured or refunded payment.
+owner: team-payments
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.payments.aws_sqs_queue.payment_events
+    attributes:
+      fifo_queue: true
+links:
+  runbook: https://runbooks.acme-shop.example/payments/payment-events

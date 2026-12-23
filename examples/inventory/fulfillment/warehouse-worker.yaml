@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: warehouse-worker
+system: fulfillment
+description: Creates pick lists for paid orders and books shipments with the carrier.
+owner: team-fulfillment
+tier: 2
+data_classification: confidential
+environments: [staging, production]
+depends_on:
+  - target: order-events
+    type: consumes
+  - target: orders-db
+    type: writes
+  - target: parcelnet
+    type: calls
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: fulfillment
+    kind: Deployment
+    replicas: 2
+    image: registry.acme-shop.example/fulfillment/warehouse-worker
+links:
+  runbook: https://runbooks.acme-shop.example/fulfillment/warehouse-worker
+  repo: https://git.acme-shop.example/fulfillment/warehouse-worker

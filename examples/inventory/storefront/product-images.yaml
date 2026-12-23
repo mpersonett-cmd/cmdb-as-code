@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: bucket
+name: product-images
+system: storefront
+description: S3 origin for product photos, served through the CDN.
+owner: team-storefront
+tier: 3
+data_classification: public
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.storefront.aws_s3_bucket.product_images

@@ -1,0 +1,44 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.5",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.stray",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "stray",
+          "values": { "bucket": "stray" }
+        },
+        {
+          "address": "data.aws_region.current",
+          "mode": "data",
+          "type": "aws_region",
+          "name": "current",
+          "values": { "name": "us-east-1" }
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.data",
+          "resources": [
+            {
+              "address": "module.data.aws_db_instance.main[0]",
+              "mode": "managed",
+              "type": "aws_db_instance",
+              "name": "main",
+              "index": 0,
+              "values": {
+                "engine_version": "16.3",
+                "multi_az": false,
+                "allocated_storage": 100,
+                "tags": { "team": "data" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

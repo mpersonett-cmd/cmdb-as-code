@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: cache
+name: session-cache
+system: storefront
+description: Redis (ElastiCache). Sessions and carts. Losing it logs every customer out.
+owner: team-storefront
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.storefront.aws_elasticache_replication_group.sessions
+    attributes:
+      engine_version: "7.1"
+      num_cache_clusters: 3
+links:
+  runbook: https://runbooks.acme-shop.example/storefront/session-cache
+tags: [redis]

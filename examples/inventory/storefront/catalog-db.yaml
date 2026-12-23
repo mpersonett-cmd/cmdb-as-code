@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: database
+name: catalog-db
+system: storefront
+description: PostgreSQL. Products, prices and stock levels.
+owner: team-storefront
+tier: 1
+data_classification: internal
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.storefront.aws_db_instance.catalog
+    attributes:
+      engine: postgres
+      engine_version: "16.3"
+      instance_class: db.r6g.large
+links:
+  runbook: https://runbooks.acme-shop.example/storefront/catalog-db
+tags: [postgres]

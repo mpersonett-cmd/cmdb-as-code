@@ -1,0 +1,4 @@
+kind: team
+name: team-b
+system: org
+contacts: { chat: "#team-b | ops" }

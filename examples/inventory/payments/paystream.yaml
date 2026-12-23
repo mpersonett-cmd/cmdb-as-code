@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: external
+name: paystream
+system: payments
+description: Card payment provider (fictional). Contract and keys are managed by team-payments.
+vendor: Paystream Ltd.
+owner: team-payments
+tier: 1
+links:
+  status: https://status.paystream.example
+  docs: https://docs.paystream.example/api
+  runbook: https://runbooks.acme-shop.example/payments/paystream-outage
+tags: [vendor, pci]

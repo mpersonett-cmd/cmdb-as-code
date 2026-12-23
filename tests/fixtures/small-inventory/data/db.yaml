@@ -1,0 +1,12 @@
+kind: database
+name: db
+system: data
+owner: team-a
+tier: 1
+data_classification: internal
+environments: [production, staging]
+runtime:
+  terraform:
+    address: aws_db_instance.db
+links:
+  runbook: https://runbooks.example.com/db

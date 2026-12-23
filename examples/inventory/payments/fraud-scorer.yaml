@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: fraud-scorer
+system: payments
+description: Scores each payment attempt. payments-api fails closed if this is down.
+owner: team-payments
+tier: 1
+data_classification: restricted
+environments: [staging, production]
+depends_on:
+  - target: fraud-models
+    type: reads
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: payments
+    kind: Deployment
+    replicas: 2
+    image: registry.acme-shop.example/payments/fraud-scorer
+links:
+  runbook: https://runbooks.acme-shop.example/payments/fraud-scorer
+  repo: https://git.acme-shop.example/payments/fraud-scorer
+tags: [pci, ml]

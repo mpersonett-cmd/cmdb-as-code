@@ -1,0 +1,17 @@
+kind: service
+name: api
+system: web
+description: |
+  Public API.
+  Handles "quoted" names, <angle> brackets and | pipes.
+owner: team-a
+tier: 1
+data_classification: internal
+environments: [production]
+depends_on:
+  - { target: data/db, type: reads, description: "reads | writes <rows>" }
+  - { target: queue, type: publishes }
+  - { target: vendor, type: calls }
+links:
+  runbook: https://runbooks.example.com/api
+tags: [edge]

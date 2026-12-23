@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: order-service
+system: fulfillment
+description: System of record for orders. Creates orders from checkout and tracks them to delivery.
+owner: team-fulfillment
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+depends_on:
+  - target: orders-db
+    type: reads
+  - target: orders-db
+    type: writes
+  - target: payments/payment-events
+    type: consumes
+    description: Marks orders as paid or refunded.
+  - target: order-events
+    type: publishes
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: fulfillment
+    kind: Deployment
+    replicas: 3
+    image: registry.acme-shop.example/fulfillment/order-service
+links:
+  runbook: https://runbooks.acme-shop.example/fulfillment/order-service
+  repo: https://git.acme-shop.example/fulfillment/order-service
+tags: [revenue]

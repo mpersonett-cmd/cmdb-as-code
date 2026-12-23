@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: bucket
+name: fraud-models
+system: payments
+description: Versioned model artifacts loaded by fraud-scorer at start-up.
+owner: team-payments
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.payments.aws_s3_bucket.fraud_models
+links:
+  runbook: https://runbooks.acme-shop.example/payments/fraud-models
+tags: [ml]

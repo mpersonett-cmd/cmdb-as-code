@@ -1,0 +1,13 @@
+kind: service
+name: api
+system: shop
+owner: team-x
+tier: 1
+data_classification: internal
+depends_on:
+  - target: missing-thing
+    type: calls
+  - target: db
+    type: publishes
+  - target: worker
+    type: calls

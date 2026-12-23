@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: catalog-api
+system: storefront
+description: Product, price and stock-level reads for the shop front.
+owner: team-storefront
+tier: 1
+data_classification: internal
+environments: [staging, production]
+depends_on:
+  - target: catalog-db
+    type: reads
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: storefront
+    kind: Deployment
+    replicas: 3
+    image: registry.acme-shop.example/storefront/catalog-api
+links:
+  runbook: https://runbooks.acme-shop.example/storefront/catalog-api
+  repo: https://git.acme-shop.example/storefront/catalog-api

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: catalog-importer
+system: storefront
+description: Nightly job that loads supplier product feeds and resizes product images.
+owner: team-storefront
+tier: 3
+data_classification: internal
+environments: [staging, production]
+depends_on:
+  - target: catalog-db
+    type: writes
+  - target: product-images
+    type: writes
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: storefront
+    kind: CronJob
+    image: registry.acme-shop.example/storefront/catalog-importer
+links:
+  repo: https://git.acme-shop.example/storefront/catalog-importer
+tags: [batch]

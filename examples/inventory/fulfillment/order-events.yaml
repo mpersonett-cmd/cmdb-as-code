@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: queue
+name: order-events
+system: fulfillment
+description: SQS. Order created, paid, packed, shipped and delivered events.
+owner: team-fulfillment
+tier: 1
+data_classification: confidential
+environments: [staging, production]
+runtime:
+  terraform:
+    address: module.fulfillment.aws_sqs_queue.order_events
+links:
+  runbook: https://runbooks.acme-shop.example/fulfillment/order-events

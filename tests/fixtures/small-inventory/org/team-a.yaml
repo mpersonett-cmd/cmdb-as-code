@@ -1,0 +1,4 @@
+kind: team
+name: team-a
+system: org
+contacts: { chat: "#team-a", oncall: team-a-primary }

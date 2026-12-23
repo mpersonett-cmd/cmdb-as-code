@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: service
+name: payments-api
+system: payments
+description: Authorises, captures and refunds card payments. The only service that talks to Paystream.
+owner: team-payments
+tier: 1
+data_classification: restricted
+environments: [staging, production]
+depends_on:
+  - target: fraud-scorer
+    type: calls
+  - target: paystream
+    type: calls
+  - target: payments-db
+    type: writes
+  - target: payment-events
+    type: publishes
+  - target: platform/k8s-main
+    type: runs_on
+runtime:
+  kubernetes:
+    cluster: k8s-main
+    namespace: payments
+    kind: Deployment
+    container: payments-api
+    replicas: 3
+    image: registry.acme-shop.example/payments/payments-api
+links:
+  runbook: https://runbooks.acme-shop.example/payments/payments-api
+  dashboard: https://grafana.acme-shop.example/d/payments
+  repo: https://git.acme-shop.example/payments/payments-api
+tags: [pci, revenue]

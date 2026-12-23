@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: external
+name: parcelnet
+system: fulfillment
+description: Shipping carrier API (fictional) for labels and tracking.
+vendor: ParcelNet Inc.
+owner: team-fulfillment
+tier: 2
+links:
+  status: https://status.parcelnet.example
+tags: [vendor]

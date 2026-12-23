@@ -1,0 +1,17 @@
+# Configuration for the example inventory in this repository.
+# Paths are relative to this file. See docs/record-format.md#rules for every rule and option.
+inventory: examples/inventory
+
+rules:
+  oncall-for-tier: { severity: error, max_tier: 1 }
+  runbook-for-tier: { severity: error, max_tier: 1 }
+  acyclic: { severity: error, edge_types: [calls, reads, writes] }
+  tier-inversion: warning
+  classification-flow: warning
+
+docs:
+  out: examples/site
+  title: Acme Shop service catalog
+
+drift:
+  ignore_namespaces: [kube-system, kube-public, kube-node-lease, monitoring]

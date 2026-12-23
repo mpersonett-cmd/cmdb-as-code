@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: pipeline
+name: deploy-pipeline
+system: platform
+description: Builds images on merge to main and rolls them out to staging, then production.
+owner: team-platform
+tier: 2
+links:
+  runbook: https://runbooks.acme-shop.example/platform/deploy-pipeline
+  repo: https://git.acme-shop.example/platform/deploy-pipeline
+depends_on:
+  - { target: storefront/web-frontend, type: deploys }
+  - { target: storefront/catalog-api, type: deploys }
+  - { target: storefront/catalog-importer, type: deploys }
+  - { target: storefront/cart-api, type: deploys }
+  - { target: storefront/checkout-api, type: deploys }
+  - { target: payments/payments-api, type: deploys }
+  - { target: payments/fraud-scorer, type: deploys }
+  - { target: fulfillment/order-service, type: deploys }
+  - { target: fulfillment/warehouse-worker, type: deploys }
+  - { target: fulfillment/notification-service, type: deploys }
+tags: [delivery]

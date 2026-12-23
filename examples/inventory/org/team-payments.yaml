@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: team
+name: team-payments
+system: org
+description: Owns payment authorisation, fraud scoring and the payment provider relationship.
+contacts:
+  chat: "#team-payments"
+  email: payments@acme-shop.example
+  oncall: payments-primary
+links:
+  handbook: https://wiki.acme-shop.example/teams/payments

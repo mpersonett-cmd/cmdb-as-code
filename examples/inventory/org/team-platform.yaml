@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/component.schema.json
+kind: team
+name: team-platform
+system: org
+description: Owns the shared Kubernetes cluster, delivery pipeline and cloud accounts.
+contacts:
+  chat: "#team-platform"
+  email: platform@acme-shop.example
+  oncall: platform-primary
+links:
+  handbook: https://wiki.acme-shop.example/teams/platform

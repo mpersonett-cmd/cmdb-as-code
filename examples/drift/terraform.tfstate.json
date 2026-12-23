@@ -1,0 +1,211 @@
+{
+  "version": 4,
+  "terraform_version": "1.9.5",
+  "serial": 412,
+  "lineage": "6b0e3c52-9d7e-4c1a-8f43-1c2d3e4f5a6b",
+  "outputs": {},
+  "resources": [
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_eks_cluster",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "acme-main",
+            "name": "acme-main",
+            "version": "1.29",
+            "arn": "arn:aws:eks:us-east-1:111122223333:cluster/acme-main"
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "cluster",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "acme-main-cluster",
+            "name": "acme-main-cluster"
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.storefront",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "catalog",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "catalog",
+            "identifier": "catalog",
+            "engine": "postgres",
+            "engine_version": "16.3",
+            "instance_class": "db.r6g.large",
+            "multi_az": true
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.storefront",
+      "mode": "managed",
+      "type": "aws_elasticache_replication_group",
+      "name": "sessions",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "sessions",
+            "engine_version": "7.1",
+            "num_cache_clusters": 3
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.payments",
+      "mode": "managed",
+      "type": "aws_rds_cluster",
+      "name": "payments",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "payments",
+            "engine": "aurora-postgresql",
+            "engine_version": "16.2",
+            "storage_encrypted": true
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.payments",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "fraud_models",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "acme-fraud-models",
+            "bucket": "acme-fraud-models"
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.payments",
+      "mode": "managed",
+      "type": "aws_sqs_queue",
+      "name": "payment_events",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "https://sqs.us-east-1.amazonaws.com/111122223333/payment-events.fifo",
+            "fifo_queue": true
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.fulfillment",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "orders",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "orders",
+            "engine": "postgres",
+            "engine_version": "16.3",
+            "instance_class": "db.r6g.large",
+            "multi_az": true
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.fulfillment",
+      "mode": "managed",
+      "type": "aws_sqs_queue",
+      "name": "order_events",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "https://sqs.us-east-1.amazonaws.com/111122223333/order-events",
+            "fifo_queue": false
+          }
+        }
+      ]
+    },
+    {
+      "module": "module.fulfillment",
+      "mode": "managed",
+      "type": "aws_sqs_queue",
+      "name": "order_events_dlq",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "https://sqs.us-east-1.amazonaws.com/111122223333/order-events-dlq",
+            "fifo_queue": false
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "tmp_export",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "acme-tmp-export-2024",
+            "bucket": "acme-tmp-export-2024"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "account_id": "111122223333"
+          }
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
