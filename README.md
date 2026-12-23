@@ -67,7 +67,7 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone <this repo> cmdb-as-code && cd cmdb-as-code
+git clone https://github.com/mpersonett-cmd/cmdb-as-code && cd cmdb-as-code
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e .
 cmdb validate examples/inventory
