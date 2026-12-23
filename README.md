@@ -55,13 +55,13 @@ flowchart LR
   end
   inv --> load
   cfg --> rules
-  model --> validate["validate<br/>(CI gate)"]
-  model --> graph["graph<br/>(Mermaid / DOT / JSON)"]
-  model --> impact["impact / deps<br/>(blast radius)"]
-  model --> docs["docs<br/>(Markdown catalog)"]
-  model --> report["report<br/>(gaps and stats)"]
-  live["kubectl get -o json<br/>terraform state"] --> drift["drift<br/>(missing / unmanaged / mismatch)"]
-  model --> drift
+  model --> cmd_validate["validate<br/>(CI gate)"]
+  model --> cmd_graph["graph<br/>(Mermaid / DOT / JSON)"]
+  model --> cmd_impact["impact / deps<br/>(blast radius)"]
+  model --> cmd_docs["docs<br/>(Markdown catalog)"]
+  model --> cmd_report["report<br/>(gaps and stats)"]
+  live["kubectl get -o json<br/>terraform state"] --> cmd_drift["drift<br/>(missing / unmanaged / mismatch)"]
+  model --> cmd_drift
 ```
 
 ## Quick start
